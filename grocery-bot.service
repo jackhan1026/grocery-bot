@@ -1,0 +1,16 @@
+[Unit]
+Description=Grocery Telegram Bot
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/grocery-bot
+ExecStart=/usr/bin/python3 /opt/grocery-bot/bot.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
